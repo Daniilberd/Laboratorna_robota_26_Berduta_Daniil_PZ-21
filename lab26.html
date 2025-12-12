@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Лабораторна робота 26 — To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    #task-list li {
+      padding: 8px;
+      margin-bottom: 5px;
+      background: #f0f0f0;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      background: #d2ffd2;
+      color: #3a3a3a;
+    }
+
+    button {
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>To-Do List</h2>
+
+  <input type="text" id="new-task" placeholder="Add new task">
+  <button id="add-task">Add Task</button>
+
+  <ul id="task-list"></ul>
+
+  <script>
+    const taskList = document.getElementById('task-list');
+    const newTaskInput = document.getElementById('new-task');
+    const addTaskButton = document.getElementById('add-task');
+
+    addTaskButton.addEventListener('click', function() {
+      const taskText = newTaskInput.value.trim();
+
+      if (taskText !== "") {
+
+        const newTask = document.createElement('li');
+        newTask.textContent = taskText;
+
+        const doneButton = document.createElement('button');
+        doneButton.textContent = 'Done';
+
+        const removeButton = document.createElement('button');
+        removeButton.textContent = 'Remove';
+
+        newTask.appendChild(doneButton);
+        newTask.appendChild(removeButton);
+
+        taskList.appendChild(newTask);
+
+        newTaskInput.value = '';
+
+        doneButton.addEventListener('click', function () {
+          newTask.classList.toggle('completed');
+        });
+
+        removeButton.addEventListener('click', function () {
+          newTask.remove();
+        });
+      }
+    });
+
+    newTaskInput.addEventListener('keydown', function(e) {
+      if (e.key === "Enter") addTaskButton.click();
+    });
+  </script>
+
+</body>
+</html>
